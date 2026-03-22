@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        @apply scroll-smooth;
+    }
+
+    body {
+        @apply bg-gray-50 text-gray-900 font-sans antialiased;
+    }
+}
+
+@layer components {
+
+    /* Card Component */
+    .card {
+        @apply bg-white rounded-2xl shadow-soft hover:shadow-soft-lg transition-all duration-300 overflow-hidden;
+    }
+
+    .card-hover {
+        @apply hover:-translate-y-2 hover:scale-[1.02];
+    }
+
+    /* Button Styles */
+    .btn-primary {
+        @apply px-6 py-3 bg-gradient-blue-purple text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105;
+    }
+
+    .btn-secondary {
+        @apply px-6 py-3 bg-white text-indigo-600 font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105 border-2 border-indigo-600;
+    }
+
+    .btn-gradient {
+        @apply px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105;
+    }
+
+    /* Section Styles */
+    .section {
+        @apply py-20 px-6;
+    }
+
+    .section-title {
+        @apply text-4xl md:text-5xl font-bold text-center mb-4;
+    }
+
+    .section-subtitle {
+        @apply text-lg md:text-xl text-gray-600 text-center mb-12 max-w-2xl mx-auto;
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+        @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+    }
+
+    /* Container */
+    .container-custom {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    /* Image Overlay */
+    .image-overlay {
+        @apply relative overflow-hidden rounded-2xl;
+    }
+
+    .image-overlay::after {
+        @apply absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300;
+        content: '';
+    }
+
+    /* Prose Styles for Blog Content */
+    .prose {
+        @apply text-gray-800;
+    }
+
+    .prose h2 {
+        @apply text-3xl font-bold text-gray-900 mt-8 mb-4;
+    }
+
+    .prose h3 {
+        @apply text-2xl font-bold text-gray-900 mt-6 mb-3;
+    }
+
+    .prose p {
+        @apply mb-4 leading-relaxed;
+    }
+
+    .prose ul,
+    .prose ol {
+        @apply mb-4 ml-6;
+    }
+
+    .prose li {
+        @apply mb-2;
+    }
+
+    .prose strong {
+        @apply font-bold text-gray-900;
+    }
+
+    .prose a {
+        @apply text-indigo-600 hover:text-indigo-700 underline;
+    }
+}
+
+@layer utilities {
+
+    /* Custom Animations */
+    .animate-fade-in {
+        animation: fadeIn 0.6s ease-in;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.6s ease-out;
+    }
+
+    .animate-scale-in {
+        animation: scaleIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    /* Backdrop Blur */
+    .backdrop-blur-custom {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+}
